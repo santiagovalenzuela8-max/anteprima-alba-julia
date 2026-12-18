@@ -14,12 +14,11 @@ I testi riprendono solo informazioni vere del locale; si rigenera con python3 to
 """
 import json
 
-from build_site import CATS, DATA, SITE, SPRITE, WA, credits, e, euro, nav_links, plural, price_range
+from build_site import CATS, DATA, SITE, SPRITE, credits, e, euro, nav_links, plural, price_range
 
 TEL = "tel:+390458626014"
 MAPS_DIR = "https://www.google.com/maps/dir/?api=1&amp;destination=Via+Luigi+Prina+21+37136+Verona"
 MAP_SRC = "https://maps.google.com/maps?q=Via%20Luigi%20Prina%2021%2C%2037136%20Verona&amp;z=16&amp;output=embed"
-BOOK = "Ciao! Vorrei prenotare un tavolo da Alba Iulia."
 RESTAURANT = {
     "@type": "Restaurant", "@id": SITE + "/#ristorante", "name": "Alba Iulia", "url": SITE + "/",
     "image": SITE + "/img/sala-hd.jpg", "telephone": "+39 045 862 6014",
@@ -36,22 +35,18 @@ ORDER = [("/la-famiglia", "La famiglia", "titolare.webp"), ("/il-locale", "Il lo
 
 
 
-def wa(msg):
-    return f'href="{WA}" target="_blank" rel="noopener" data-msg="{e(msg)}"'
-
-
 def img(src, alt="", cls="", lazy=True, extra=""):
     c = f' class="{cls}"' if cls else ""
     load = ' loading="lazy"' if lazy else ' fetchpriority="high"'
     return f'<img{c} src="/img/{src}" alt="{e(alt)}" width="800" height="600"{load} decoding="async"{extra}>'
 
 
-def btn_wa(label, msg, cls="btn--solid"):
-    return f'<a class="btn {cls} btn--lg magnetic js-wa" {wa(msg)}><svg aria-hidden="true"><use href="#wa"/></svg>{e(label)}</a>'
+def btn_call(label="Chiama 045 862 6014", cls="btn--solid"):
+    return f'<a class="btn {cls} btn--lg magnetic" href="{TEL}"><svg aria-hidden="true"><use href="#tel"/></svg>{e(label)}</a>'
 
 
-def btn_tel(cls="btn--ghost"):
-    return f'<a class="btn {cls} btn--lg magnetic" href="{TEL}"><svg aria-hidden="true"><use href="#tel"/></svg>045 862 6014</a>'
+def btn_maps(cls="btn--ghost"):
+    return f'<a class="btn {cls} btn--lg magnetic" href="{MAPS_DIR}" target="_blank" rel="noopener">Indicazioni stradali</a>'
 
 
 # ---------------------------------------------------------------- cornice
@@ -97,8 +92,8 @@ def head(title, desc, path, og, ld, active, preload, dark=False):
     <nav class="nav__links" id="menu" aria-label="Sezioni">
 {nav_links(active)}
     </nav>
-    <a class="nav__wa js-wa" href="{WA}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">
-      <svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span>
+    <a class="nav__wa" href="{TEL}" aria-label="Chiama Alba Iulia: 045 862 6014">
+      <svg aria-hidden="true"><use href="#tel"/></svg><span>Chiama</span>
     </a>
     <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span></button>
   </div>
@@ -124,9 +119,9 @@ FOOT = f"""</main>
   </div>
 </footer>
 
-<a class="wa-float js-wa" href="{WA}" target="_blank" rel="noopener" data-msg="Ciao Alba Iulia! Vorrei qualche informazione." aria-label="Scrivici su WhatsApp">
-  <svg aria-hidden="true"><use href="#wa"/></svg>
-  <span class="wa-float__label">Scrivici su WhatsApp</span>
+<a class="wa-float" href="{TEL}" aria-label="Chiama Alba Iulia: 045 862 6014">
+  <svg aria-hidden="true"><use href="#tel"/></svg>
+  <span class="wa-float__label">Chiama 045 862 6014</span>
 </a>
 
 <dialog class="lightbox" id="lightbox" aria-label="Foto ingrandita">
@@ -288,17 +283,17 @@ def quote(text, meta=None, link=None):
 """
 
 
-def cta(msg=BOOK, title="Vi aspettiamo a <em>tavola.</em>", lead="Via Luigi Prina 21, Verona · tutti i giorni dalle 9 alle 20"):
+def cta(title="Vi aspettiamo a <em>tavola.</em>", lead="Via Luigi Prina 21, Verona · tutti i giorni dalle 9 alle 20"):
     return f"""
   <section class="ed-cta">
     <svg class="ed-cta__logo" viewBox="0 0 240 140" aria-hidden="true"><ellipse cx="120" cy="70" rx="116" ry="66" fill="none" stroke="currentColor" stroke-width=".7"/><ellipse cx="120" cy="70" rx="108" ry="59" fill="none" stroke="currentColor" stroke-width=".35"/></svg>
     <div class="wrap ed-cta__inner">
-      <p class="ed-label ed-label--light ed-label--center"><span>—</span>Prenotazioni e ordini</p>
+      <p class="ed-label ed-label--light ed-label--center"><span>—</span>Prenotazioni e ordini al telefono</p>
       <h2 class="ed-split">{title}</h2>
       <p>{lead}</p>
       <div class="ed-actions ed-actions--center">
-        {btn_wa("Scrivici su WhatsApp", msg, "btn--gold")}
-        {btn_tel("btn--line")}
+        {btn_call("Chiama 045 862 6014", "btn--gold")}
+        {btn_maps("btn--line")}
       </div>
     </div>
   </section>
@@ -348,7 +343,7 @@ def titolare():
     body = hero_arch([("La famiglia", path)], ("", "La famiglia"), "La famiglia dietro il <em>bancone.</em>",
                      "Ogni giorno in sala e al banco, per accogliervi di persona. Alba Iulia è un locale di famiglia: chi vi accoglie è chi l'ha costruito, un pezzo alla volta.",
                      "titolare.webp", "Il titolare di Alba Iulia, sorridente, nel suo locale",
-                     btn_wa("Prenota un tavolo", BOOK) + btn_tel(),
+                     btn_call("Prenota un tavolo") + btn_maps(),
                      [("Dal", "2004"), ("In sala e al banco", "Sbuciumelea"), ("Su Google", "4,7 / 5")], "Familia",
                      "FAMIGLIA SBUCIUMELEA · DAL 2004 · VERONA · ", pos="50% 28%")
     story = [
@@ -417,7 +412,7 @@ def locale():
     body = hero_wide([("Il locale", path)], ("", "Il locale"), "Un locale, quattro <em>anime.</em>",
                      "La parete capitonné, i lampadari di cristallo, il bancone della caffetteria e la sala apparecchiata. Tutto sotto lo stesso tetto, dal mattino alla sera.",
                      "sala-hd.webp", "La sala di Alba Iulia: parete capitonné bianca con il logo, tavoli apparecchiati e il bancone della caffetteria",
-                     btn_wa("Prenota un tavolo", BOOK) + btn_tel(), "Acasă")
+                     btn_call("Prenota un tavolo") + btn_maps(), "Acasă")
     ch = []
     for i, (p, a, t, txt, tags, link) in enumerate(ANIME):
         tg = "".join(f"<li>{e(x)}</li>" for x in tags)
@@ -521,7 +516,7 @@ def menu_index():
     total = sum(len(k["dishes"]) for k in CATS)
     body = hero_center([("Menu", path)], ("", "Il menu"), "Il nostro <em>menu.</em>",
                        "Cucina tradizionale romena preparata ogni giorno dalla famiglia Sbuciumelea: antipasti, ciorbe, secondi, grigliate, contorni e dolci.",
-                       btn_wa("Prenota un tavolo", BOOK) + '<a class="btn btn--ghost btn--lg magnetic" href="#carta">Leggi la carta</a>',
+                       btn_call("Prenota un tavolo") + '<a class="btn btn--ghost btn--lg magnetic" href="#carta">Leggi la carta</a>',
                        [("menu/sarmale.webp", "Sarmale con mămăligă"), ("menu/mici.webp", "Mici alla griglia"), ("menu/papanasi.webp", "Papanași")], "Meniu")
     body += f"""
   <section class="ed-sec ed-sec--cream" id="carta">
@@ -547,7 +542,7 @@ def category(i, c):
     first = c["dishes"][0]
     body = hero_arch([("Menu", "/menu"), (c["it"], path)], ("", "← Tutto il menu", "/menu"), e(c["it"]) + ".",
                      e(c["intro"]), f"menu/{first['img']}.webp", first["name"],
-                     btn_wa("Prenota un tavolo", f"Ciao! Vorrei prenotare un tavolo da Alba Iulia. Ho visto il menu: {c['it']}.") +
+                     btn_call("Prenota un tavolo") +
                      '<a class="btn btn--ghost btn--lg magnetic" href="#piatti">Vedi i piatti</a>',
                      [("Prezzi", price_range(c)), ("Coperto", euro(DATA["coperto"]) + " a persona")], c["ro"].split(" ")[0],
                      f"{c['ro'].upper()} · ALBA IULIA · VERONA · ", oval=True, pos="50% 50%")
@@ -578,7 +573,7 @@ def category(i, c):
   </section>
 """
     nxt = CATS[(i + 1) % len(CATS)]
-    body += cta(f"Ciao! Vorrei prenotare un tavolo da Alba Iulia. Ho visto il menu: {c['it']}.")
+    body += cta()
     body += next_link(f"/menu/{nxt['slug']}", nxt["it"], f"menu/{nxt['dishes'][0]['img']}.webp", "Sezione successiva")
     ldc = {"@type": "MenuSection", "name": f"{c['it']} / {c['ro']}", "description": c["intro"], "url": SITE + path,
            "hasMenuItem": [{"@type": "MenuItem", "name": d["name"], "description": d["desc"], "image": f"{SITE}/img/menu/{d['img']}.webp",
@@ -592,11 +587,10 @@ def category(i, c):
 
 def macelleria():
     path = "/macelleria"
-    msg = "Ciao! Vorrei ordinare dalla macelleria di Alba Iulia."
     body = hero_arch([("Macelleria", path)], ("", "La macelleria"), "Tagliata al momento, come la <em>chiedete voi.</em>",
                      "La stessa carne che cuciniamo in sala, pronta per la vostra cucina. Tagli freschi, macinato per i mici, salsicce e salumi artigianali.",
                      "banco.webp", "Un taglio di manzo marezzato affettato a mano al banco della macelleria",
-                     btn_wa("Ordina su WhatsApp", msg, "btn--gold") + btn_tel("btn--line"),
+                     btn_call("Ordina al telefono", "btn--gold") + btn_maps("btn--line"),
                      [("Ogni giorno", "Carne fresca"), ("Da noi", "Salumi artigianali"), ("Ordini", "Ritiro o consegna")], "Măcelărie",
                      "MACELLERIA · PRODOTTI TIPICI · ALBA IULIA · ", dark=True, pos="50% 50%")
     prods = [("menu/costata.webp", "Costata di manzo", "Carne fresca", "Tagli selezionati ogni giorno, preparati al momento come li chiedete."),
@@ -618,24 +612,24 @@ def macelleria():
   </section>
 """
     body += quote("La stessa carne che cuciniamo in sala, pronta per la vostra <em>cucina.</em>", "Carne fresca selezionata ogni giorno · Salumi artigianali")
-    steps = [("Scrivete cosa vi serve", "Il taglio, il peso, quante persone siete: un messaggio su WhatsApp o una telefonata."),
+    steps = [("Chiamateci", "Diteci il taglio, il peso e quante persone siete: basta una telefonata al 045 862 6014."),
              ("Prepariamo l'ordine", "La carne viene tagliata e confezionata al momento, come la chiedete."),
              ("Ritiro o consegna", "Passate in Via Luigi Prina 21 oppure ve la portiamo a domicilio.")]
     li = "\n".join(f'        <li class="reveal"><h3>{e(h)}</h3><p>{e(t)}</p></li>' for i, (h, t) in enumerate(steps))
     body += f"""
   <section class="ed-sec ed-sec--cream">
     <div class="wrap">
-{sec_head("Ordinare è semplice", "Ditecelo su WhatsApp, al resto pensiamo <em>noi.</em>")}
+{sec_head("Ordinare è semplice", "Una telefonata, al resto pensiamo <em>noi.</em>")}
       <ol class="ed-steps">
 {li}
       </ol>
-      <p class="ed-center reveal">{btn_wa("Ordina su WhatsApp", msg)}</p>
+      <p class="ed-center reveal">{btn_call("Ordina al telefono")}</p>
     </div>
   </section>
 """
-    body += cta(msg, "La carne per domani, <em>oggi.</em>", "Ordini su WhatsApp · ritiro in Via Luigi Prina 21 o consegna a domicilio") + next_page(path)
+    body += cta("La carne per domani, <em>oggi.</em>", "Ordini al telefono · ritiro in Via Luigi Prina 21 o consegna a domicilio") + next_page(path)
     return page(path, [("Macelleria", path)], "Macelleria e prodotti tipici romeni · Alba Iulia Verona",
-                "La macelleria di Alba Iulia a Verona: carne fresca selezionata, macinato per i mici, salsicce, salumi artigianali e prodotti tipici romeni e moldavi. Ordini su WhatsApp, asporto e consegna.",
+                "La macelleria di Alba Iulia a Verona: carne fresca selezionata, macinato per i mici, salsicce, salumi artigianali e prodotti tipici romeni e moldavi. Ordini al telefono, asporto e consegna.",
                 "/img/banco.webp", "banco.webp", body, dark=True)
 
 
@@ -654,7 +648,7 @@ def galleria():
     path = "/galleria"
     body = hero_center([("Galleria", path)], ("", "La galleria"), "Un giro nel <em>locale.</em>",
                        "La sala, il bancone, la caffetteria, la gastronomia e la macelleria. Toccate una foto per vederla a schermo intero.",
-                       btn_wa("Prenota un tavolo", BOOK),
+                       btn_call("Prenota un tavolo"),
                        [("caffe.webp", "La pasticceria"), ("bancone.webp", "Il bancone"), ("insegna.webp", "L'insegna")], "Galerie")
     tiles = "\n".join(f"""        <li class="ed-bento__item"><button type="button" class="ed-bento__btn ed-img" data-full="/img/{p}" aria-label="Ingrandisci: {e(a)}">{img(p, a)}</button></li>""" for p, a in FOTO)
     body += f"""
@@ -679,9 +673,9 @@ def dove():
     giorni = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
     hours = "\n".join(f'            <li data-day="{i + 1}"><span>{g}</span><span>09:00 – 20:00</span></li>' for i, g in enumerate(giorni))
     body = hero_arch([("Dove siamo", path)], ("", "Dove siamo"), "Vi aspettiamo in Via <em>Luigi Prina.</em>",
-                     "Tutti i giorni dalle 9 alle 20. Per prenotare un tavolo, ordinare dalla macelleria o chiedere un'informazione, scriveteci o chiamateci.",
+                     "Tutti i giorni dalle 9 alle 20. Per prenotare un tavolo, ordinare dalla macelleria o chiedere un'informazione, chiamateci al 045 862 6014.",
                      "insegna.webp", "L'insegna ovale di Alba Iulia sulla parete capitonné",
-                     btn_wa("Scrivici su WhatsApp", BOOK) + f'<a class="btn btn--ghost btn--lg magnetic" href="{MAPS_DIR}" target="_blank" rel="noopener">Indicazioni stradali</a>',
+                     btn_call() + btn_maps(),
                      [("Aperti", "7 giorni su 7"), ("Orario", "09:00 – 20:00"), ("Servizi", "Sala, dehors, asporto")], "Verona",
                      "VIA LUIGI PRINA 21 · 37136 VERONA · ", pos="50% 45%")
     body += f"""
@@ -700,7 +694,6 @@ def dove():
         </div>
         <div class="ed-where__block reveal">
           <h2 class="ed-where__h">Contatti</h2>
-          <a class="ed-contact js-wa" {wa(BOOK)}><span>WhatsApp</span><b>345 696 7120</b><i aria-hidden="true">→</i></a>
           <a class="ed-contact" href="{TEL}"><span>Telefono</span><b>045 862 6014</b><i aria-hidden="true">→</i></a>
           <a class="ed-contact" href="https://www.facebook.com/albajuliaverona/" target="_blank" rel="noopener"><span>Facebook</span><b>albajuliaverona</b><i aria-hidden="true">→</i></a>
           <a class="ed-contact" href="{MAPS_DIR}" target="_blank" rel="noopener"><span>Indicazioni</span><b>Apri in Google Maps</b><i aria-hidden="true">→</i></a>
@@ -715,7 +708,7 @@ def dove():
     body += quote("Sala, dehors, asporto e consegna a <em>domicilio.</em>", "Ristorante · Caffetteria · Gastronomia · Macelleria", ("/il-locale", "Scopri il locale"))
     body += next_page(path)
     return page(path, [("Dove siamo", path)], "Dove siamo e orari · Alba Iulia, Via Luigi Prina 21 Verona",
-                "Alba Iulia è in Via Luigi Prina 21, 37136 Verona. Aperti tutti i giorni dalle 9 alle 20. Telefono 045 862 6014, WhatsApp 345 696 7120.",
+                "Alba Iulia è in Via Luigi Prina 21, 37136 Verona. Aperti tutti i giorni dalle 9 alle 20. Per prenotare: 045 862 6014.",
                 "/img/insegna.webp", "insegna.webp", body)
 
 
