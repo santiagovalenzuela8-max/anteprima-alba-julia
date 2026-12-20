@@ -16,6 +16,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://albaiulia.it"
+WA = "https://wa.me/390458626014"
 DATA = json.load(open(os.path.join(ROOT, "tools", "menu.json"), encoding="utf-8"))
 CATS = DATA["categories"]
 e = html.escape
@@ -130,7 +131,7 @@ def home_section():
         o.append("      </div>")
     o.append(f'''      <footer class="carta__foot">
         <p>Coperto {euro(DATA["coperto"])} a persona. Per allergie e intolleranze chiedi al personale.</p>
-        <a class="btn btn--solid" href="tel:+390458626014"><svg aria-hidden="true"><use href="#tel"/></svg>Prenota al 045 862 6014</a>
+        <a class="btn btn--solid js-wa" href="{WA}" target="_blank" rel="noopener" data-msg="Ciao! Vorrei prenotare un tavolo da Alba Iulia."><svg aria-hidden="true"><use href="#wa"/></svg>Prenota un tavolo</a>
       </footer>
 {credits([d for c in CATS for d in c["dishes"]], "", "      ")}
     </div>

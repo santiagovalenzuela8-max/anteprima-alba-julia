@@ -1,6 +1,9 @@
 (function () {
   'use strict';
 
+  /* Numero WhatsApp del locale (formato internazionale, senza + e spazi) */
+  var WA_NUMBER = '390458626014';
+
   var root = document.documentElement;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(pointer: fine)').matches;
@@ -8,7 +11,11 @@
   if (reduced) root.classList.add('no-motion');
   if (!hasGsap) root.classList.add('no-gsap');
 
-  /* ---------- Pulsante "Chiama" in basso: per qualche secondo mostra il numero ---------- */
+  /* ---------- WhatsApp: link con messaggio già scritto ---------- */
+  document.querySelectorAll('.js-wa').forEach(function (a) {
+    var msg = a.getAttribute('data-msg') || 'Ciao Alba Iulia! Vorrei qualche informazione.';
+    a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  });
   var waFloat = document.querySelector('.wa-float');
   if (waFloat && !reduced) {
     setTimeout(function () { waFloat.classList.add('is-peek'); }, 4200);

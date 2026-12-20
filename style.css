@@ -71,8 +71,7 @@ p { margin: 0; }
 .nav__links { display: flex; gap: 24px; }
 .nav__links a { font-size: .93rem; font-weight: 500; text-decoration: none; color: var(--ink-soft); padding-block: 6px; background: linear-gradient(var(--brand), var(--brand)) 0 100% / 0 1.5px no-repeat; transition: background-size .3s var(--ease), color .2s; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--ink); background-size: 100% 1.5px; }
-.nav__wa { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: .92rem; color: #fff; background: var(--brand); padding: 10px 16px; border-radius: 999px; transition: background .25s; }
-.nav__wa:hover { background: var(--brand-deep); }
+.nav__wa { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: .92rem; color: #fff; background: var(--wa); padding: 10px 16px; border-radius: 999px; }
 .nav__wa svg { width: 18px; height: 18px; }
 .nav__toggle { display: none; }
 
@@ -338,12 +337,12 @@ p { margin: 0; }
 @media (max-width: 560px) { .made-by__link { flex-direction: column; gap: 10px; } .made-by__link img { height: 20px; } }
 
 /* ---------- WhatsApp fisso ---------- */
-.wa-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 18px; border-radius: 999px; background: var(--brand); color: #fff; text-decoration: none; font-weight: 700; box-shadow: 0 18px 40px -14px rgba(63,22,19,.75); transition: transform .3s var(--ease), box-shadow .3s; }
+.wa-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 70; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 18px; border-radius: 999px; background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; box-shadow: 0 18px 40px -14px rgba(20,90,50,.75); transition: transform .3s var(--ease), box-shadow .3s; }
 .wa-float svg { width: 28px; height: 28px; flex: none; }
 .wa-float__label { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .45s var(--ease); }
 .wa-float:hover .wa-float__label, .wa-float:focus-visible .wa-float__label, .wa-float.is-peek .wa-float__label { max-width: 220px; }
 .wa-float:hover { transform: translateY(-2px); }
-.wa-float::before { content: ""; position: absolute; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--brand); opacity: 0; animation: ping 2.6s var(--ease) 3; pointer-events: none; }
+.wa-float::before { content: ""; position: absolute; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--wa); opacity: 0; animation: ping 2.6s var(--ease) 3; pointer-events: none; }
 @keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
 
 /* ---------- Lightbox ---------- */
